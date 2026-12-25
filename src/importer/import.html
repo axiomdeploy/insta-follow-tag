@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Import Instagram export — insta-follow-tag</title>
+    <link rel="stylesheet" href="import.css">
+  </head>
+  <body>
+    <div class="page" id="importer-app">
+      <header class="masthead">
+        <div class="brand">
+          <img class="brand-mark" src="../../icons/icon32.png" width="24" height="24" alt="">
+          <span class="brand-name">insta-follow-tag</span>
+        </div>
+        <span class="brand-tag">Local import</span>
+      </header>
+
+      <main class="content">
+        <h1>Import your Instagram export</h1>
+        <p class="lede">
+          Choose the ZIP file downloaded from Instagram. It is read in this tab and saved only in this
+          browser. Nothing is uploaded.
+        </p>
+
+        <section class="notice" aria-label="Privacy notice">
+          <p>
+            Your follower data is processed and stored locally on this device. This extension does not
+            upload your data to external servers.
+          </p>
+        </section>
+        <section class="notice notice-muted" aria-label="Data freshness notice">
+          <p>
+            Follower information reflects your last imported Instagram data export and may be outdated.
+          </p>
+        </section>
+
+        <section class="panel" aria-labelledby="how-heading">
+          <h2 id="how-heading">How to get the right file</h2>
+          <ol class="steps">
+            <li>In Instagram, open <strong>Accounts Center</strong> → <strong>Your information and permissions</strong> → <strong>Export your information</strong>.</li>
+            <li>Create an export and select only <strong>Followers and following</strong>.</li>
+            <li>Choose <strong>JSON</strong> as the format, download the ZIP, then select it below.</li>
+          </ol>
+          <p class="fineprint">
+            Use the official export ZIP. HTML exports, photos, videos and archives over 25 MB are not
+            accepted. The extension reads only <code>followers_*.json</code> files.
+          </p>
+        </section>
+
+        <section class="panel" aria-labelledby="select-heading">
+          <h2 id="select-heading">Select export ZIP</h2>
+          <div class="dropzone" id="dropzone" data-state="idle">
+            <p class="dropzone-title">Drop your export ZIP here</p>
+            <p class="dropzone-or">or</p>
+            <button type="button" class="button button-primary" id="choose-file">Choose export ZIP</button>
+            <input
+              type="file"
+              id="file-input"
+              class="visually-hidden"
+              accept=".zip,application/zip,application/x-zip-compressed"
+              tabindex="-1"
+              aria-hidden="true"
+            >
+            <p class="dropzone-hint">ZIP only · up to 25 MB · processed on this device</p>
+          </div>
+        </section>
+
+        <section class="panel" id="progress-panel" aria-labelledby="progress-heading" hidden>
+          <h2 id="progress-heading">Import in progress</h2>
+          <p class="progress-file" id="progress-file"></p>
+          <p class="progress-phase" id="progress-phase" role="status" aria-live="polite">Starting import…</p>
+          <div class="progress-track" role="progressbar" aria-labelledby="progress-heading" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+          <p class="fineprint">Keep this tab open until the import finishes. Closing it cancels the import and keeps your previous snapshot.</p>
+          <div class="actions">
+            <button type="button" class="button" id="cancel-import" disabled>Cancel import</button>
+          </div>
+        </section>
+
+        <section class="panel panel-error" id="error-panel" role="alert" aria-labelledby="error-heading" hidden>
+          <h2 id="error-heading">Import not completed</h2>
+          <p id="error-message"></p>
+          <p class="fineprint" id="error-detail">Your previously imported snapshot, if any, was not changed.</p>
+          <div class="actions">
+            <button type="button" class="button button-primary" id="retry-import">Choose another file</button>
+          </div>
+        </section>
+
+        <section class="panel panel-success" id="success-panel" aria-labelledby="success-heading" hidden>
+          <h2 id="success-heading">Import complete</h2>
+          <p id="success-summary" role="status" aria-live="polite"></p>
+          <dl class="report" id="report-list">
+            <div class="report-row"><dt>Follower files processed</dt><dd id="report-files">0</dd></div>
+            <div class="report-row"><dt>Records read</dt><dd id="report-records">0</dd></div>
+            <div class="report-row"><dt>Followers saved locally</dt><dd id="report-imported">0</dd></div>
+            <div class="report-row"><dt>Duplicate records skipped</dt><dd id="report-duplicates">0</dd></div>
+            <div class="report-row"><dt>Invalid records skipped</dt><dd id="report-invalid">0</dd></div>
+            <div class="report-row"><dt>Saved at</dt><dd id="report-time"></dd></div>
+          </dl>
+          <p class="fineprint">
+            Open Instagram and view a Followers or Following list to see “Follows You” labels. Labels
+            reflect this snapshot and are not live Instagram data.
+          </p>
+          <div class="actions">
+            <button type="button" class="button button-primary" id="import-another">Import another file</button>
+            <button type="button" class="button" id="close-tab">Close this tab</button>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <span>Independent project. Not affiliated with Instagram or Meta.</span>
+      </footer>
+    </div>
+
+    <script src="../../vendor/jszip.min.js"></script>
+    <script type="module" src="import.js"></script>
+  </body>
+</html>

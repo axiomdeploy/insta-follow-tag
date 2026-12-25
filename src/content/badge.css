@@ -1,0 +1,35 @@
+/*
+ * Badge styles are injected into Instagram pages through the manifest's
+ * static content_scripts declaration. Only the extension's own badge class is
+ * styled; nothing else on the page is restyled.
+ */
+.ift-follows-you-badge {
+  all: unset;
+  box-sizing: border-box !important;
+  display: inline-block !important;
+  width: auto !important;
+  height: auto !important;
+  margin: 2px 0 2px 6px !important;
+  padding: 2px 6px !important;
+  border: 1px solid #a3a3a3 !important;
+  border-radius: 0 !important;
+  background: #d4d4d4 !important;
+  color: #404040 !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
+  font-size: 10px !important;
+  font-weight: 600 !important;
+  line-height: 13px !important;
+  letter-spacing: 0.03em !important;
+  text-transform: uppercase !important;
+  text-decoration: none !important;
+  white-space: nowrap !important;
+  vertical-align: middle !important;
+  position: static !important;
+  float: none !important;
+  cursor: default !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  opacity: 1 !important;
+}

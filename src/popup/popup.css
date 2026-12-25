@@ -1,0 +1,362 @@
+/*
+ * insta-follow-tag popup.
+ * Ash-grey monochrome palette, square corners everywhere, no shadows or
+ * gradients. Only system fonts are used.
+ */
+:root {
+  --ift-page: #e5e5e5;
+  --ift-surface: #f0f0f0;
+  --ift-line: #c4c4c4;
+  --ift-line-strong: #a3a3a3;
+  --ift-ink: #262626;
+  --ift-muted: #737373;
+  --ift-soft: #e5e5e5;
+  --ift-badge: #d4d4d4;
+  --ift-badge-ink: #404040;
+  --ift-focus: #262626;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  border-radius: 0;
+}
+
+html {
+  background: var(--ift-page);
+}
+
+body {
+  width: 372px;
+  margin: 0;
+  background: var(--ift-page);
+  color: var(--ift-ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 13px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+.popup {
+  display: flex;
+  flex-direction: column;
+}
+
+.masthead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--ift-line);
+  background: var(--ift-surface);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.brand-mark {
+  display: block;
+  width: 22px;
+  height: 22px;
+}
+
+.brand-name {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.brand-tag {
+  padding: 1px 6px;
+  border: 1px solid var(--ift-line-strong);
+  background: var(--ift-badge);
+  color: var(--ift-badge-ink);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px 16px 16px;
+}
+
+h2 {
+  margin: 0 0 8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+h3 {
+  margin: 0 0 6px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.status {
+  padding: 12px 14px;
+  border: 1px solid var(--ift-line-strong);
+  border-left: 4px solid var(--ift-ink);
+  background: var(--ift-surface);
+}
+
+.status-block-error {
+  border-left-color: var(--ift-ink);
+}
+
+.status-kicker {
+  margin: 0 0 2px;
+  color: var(--ift-muted);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.status-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.status-detail {
+  margin: 4px 0 0;
+  color: var(--ift-badge-ink);
+  font-size: 12px;
+}
+
+.status-detail:empty {
+  display: none;
+}
+
+.action-section {
+  padding: 12px 14px;
+  border: 1px solid var(--ift-line);
+  background: var(--ift-surface);
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+  padding: 7px 14px;
+  border: 1px solid var(--ift-ink);
+  border-radius: 0;
+  background: var(--ift-surface);
+  color: var(--ift-ink);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: var(--ift-soft);
+}
+
+.button:active {
+  background: var(--ift-badge);
+}
+
+.button-block {
+  width: 100%;
+}
+
+.button-primary {
+  background: var(--ift-ink);
+  color: var(--ift-surface);
+}
+
+.button-primary:hover {
+  background: #404040;
+}
+
+.button-primary:active {
+  background: #404040;
+  color: var(--ift-badge);
+}
+
+.button-danger {
+  border-color: var(--ift-ink);
+  background: var(--ift-surface);
+  color: var(--ift-ink);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.button-danger:hover {
+  background: var(--ift-badge);
+  color: var(--ift-badge-ink);
+}
+
+.button:disabled {
+  border-color: var(--ift-line-strong);
+  background: var(--ift-soft);
+  color: var(--ift-muted);
+  cursor: not-allowed;
+  text-decoration: none;
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--ift-focus);
+  outline-offset: 2px;
+}
+
+.hint {
+  margin: 8px 0 0;
+  color: var(--ift-muted);
+  font-size: 11px;
+}
+
+.error-text {
+  margin: 8px 0 0;
+  padding: 8px 10px;
+  border: 1px solid var(--ift-ink);
+  background: var(--ift-soft);
+  color: var(--ift-ink);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.notices {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.notice {
+  margin: 0;
+  padding: 9px 11px;
+  border: 1px solid var(--ift-line-strong);
+  border-left: 4px solid var(--ift-ink);
+  background: var(--ift-surface);
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.notice-muted {
+  border-left-color: var(--ift-line-strong);
+  background: var(--ift-soft);
+  color: var(--ift-badge-ink);
+}
+
+.data-section {
+  padding: 12px 14px;
+  border: 1px solid var(--ift-line);
+  background: var(--ift-surface);
+}
+
+.data-list {
+  margin: 0 0 12px;
+  border-top: 1px solid var(--ift-line);
+}
+
+.data-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--ift-line);
+}
+
+.data-row dt {
+  color: var(--ift-muted);
+  font-size: 12px;
+}
+
+.data-row dd {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.confirm {
+  margin-top: 10px;
+  padding: 12px;
+  border: 1px solid var(--ift-ink);
+  border-left: 4px solid var(--ift-ink);
+  background: var(--ift-soft);
+}
+
+.confirm p {
+  margin: 0;
+  font-size: 12px;
+}
+
+.confirm .error-text {
+  margin-top: 8px;
+  background: var(--ift-surface);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 16px 8px;
+  border-top: 1px solid var(--ift-line);
+  color: var(--ift-muted);
+  font-size: 10px;
+}
+
+.footer-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 26px;
+  height: 26px;
+  border: 1px solid var(--ift-line-strong);
+  border-radius: 0;
+  background: var(--ift-surface);
+  color: var(--ift-ink);
+}
+
+.footer-link:hover {
+  background: var(--ift-badge);
+  color: var(--ift-badge-ink);
+}
+
+.footer-link:active {
+  background: var(--ift-line-strong);
+  color: var(--ift-ink);
+}
+
+.footer-link:focus-visible {
+  outline: 2px solid var(--ift-focus);
+  outline-offset: 2px;
+}
+
+.footer-icon {
+  display: block;
+  width: 15px;
+  height: 15px;
+  fill: currentColor;
+}
+
+[hidden] {
+  display: none !important;
+}

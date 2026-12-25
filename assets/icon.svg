@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="insta-follow-tag icon">
+  <!--
+    Original insta-follow-tag mark.
+    A square-cornered label tag pointing left, with a square eyelet and two
+    label lines: the "Follows You" tag that marks a row in a follower list.
+    Geometry is axis-aligned or 45 degrees; there are no rounded corners,
+    gradients, shadows, text or external references.
+  -->
+  <rect width="128" height="128" fill="#262626"/>
+  <path d="M8 64L40 32H116V96H40Z" fill="#E5E5E5"/>
+  <rect x="52" y="52" width="24" height="24" fill="#262626"/>
+  <rect x="88" y="46" width="20" height="12" fill="#262626"/>
+  <rect x="88" y="70" width="20" height="12" fill="#262626"/>
+</svg>

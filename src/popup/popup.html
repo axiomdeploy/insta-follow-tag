@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>insta-follow-tag</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <div class="popup" id="popup-app">
+      <header class="masthead">
+        <div class="brand">
+          <img class="brand-mark" src="../../icons/icon32.png" width="22" height="22" alt="">
+          <span class="brand-name">insta-follow-tag</span>
+        </div>
+        <span class="brand-tag">Local only</span>
+      </header>
+
+      <main class="content">
+        <section class="status" aria-labelledby="snapshot-state" id="status-section">
+          <div id="status-loading" class="status-block">
+            <p class="status-kicker">Status</p>
+            <p class="status-title" id="status-loading-title">Checking local snapshot…</p>
+          </div>
+
+          <div id="status-content" class="status-block" hidden>
+            <p class="status-kicker">Status</p>
+            <p class="status-title" id="snapshot-state"></p>
+            <p class="status-detail" id="snapshot-detail" role="status" aria-live="polite"></p>
+          </div>
+
+          <div id="status-error" class="status-block status-block-error" role="alert" hidden>
+            <p class="status-kicker">Status unavailable</p>
+            <p class="status-detail" id="status-error-message"></p>
+            <div class="actions">
+              <button type="button" class="button" id="retry-status-button">Retry</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="action-section" aria-labelledby="import-heading">
+          <h2 id="import-heading">Import</h2>
+          <button type="button" class="button button-primary button-block" id="import-button">
+            Import Instagram export
+          </button>
+          <p class="hint" id="import-note">
+            Opens a dedicated import tab. Choose the official Instagram export ZIP (Followers and
+            following, JSON format).
+          </p>
+          <p class="error-text" id="action-error" role="alert" hidden></p>
+        </section>
+
+        <section class="notices" aria-label="Privacy and data freshness">
+          <p class="notice">
+            Your follower data is processed and stored locally on this device. This extension does not upload your data to external servers.
+          </p>
+          <p class="notice notice-muted">
+            Follower information reflects your last imported Instagram data export and may be outdated.
+          </p>
+        </section>
+
+        <section class="data-section" aria-labelledby="data-heading">
+          <h2 id="data-heading">Data Management</h2>
+          <dl class="data-list">
+            <div class="data-row">
+              <dt>Stored followers</dt>
+              <dd id="data-count">0</dd>
+            </div>
+            <div class="data-row">
+              <dt>Most recent import</dt>
+              <dd id="data-date">Never</dd>
+            </div>
+            <div class="data-row">
+              <dt>Last import result</dt>
+              <dd id="data-last-import">No imports yet</dd>
+            </div>
+          </dl>
+
+          <button type="button" class="button button-danger button-block" id="delete-data-button" aria-expanded="false" aria-controls="delete-confirm">
+            Delete All Local Data
+          </button>
+
+          <div class="confirm" id="delete-confirm" role="group" aria-labelledby="delete-confirm-heading" hidden>
+            <h3 id="delete-confirm-heading">Delete all local data?</h3>
+            <p id="delete-confirm-text">
+              This permanently deletes all follower records, the import report, and import history stored
+              by this extension in this browser. It does not delete your Instagram export file or any
+              data on Instagram. An import in progress will be cancelled. This cannot be undone.
+            </p>
+            <p class="error-text" id="delete-error" role="alert" hidden></p>
+            <div class="actions">
+              <button type="button" class="button button-danger" id="confirm-delete-button">
+                Delete All Local Data
+              </button>
+              <button type="button" class="button" id="cancel-delete-button">Cancel</button>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <span>Independent project. Not affiliated with Instagram or Meta.</span>
+        <a
+          class="footer-link"
+          href="https://github.com/axiomdeploy"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Open axiomdeploy's GitHub profile in a new tab"
+        >
+          <svg class="footer-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false">
+            <path fill="currentColor" d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/>
+          </svg>
+        </a>
+      </footer>
+    </div>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>
