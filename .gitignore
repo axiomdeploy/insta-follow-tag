@@ -1,0 +1,43 @@
+# Dependencies
+node_modules/
+
+# Build and release output
+dist/
+release/
+*.crx
+*.pem
+
+# Test and browser artifacts
+test-results/
+playwright-report/
+coverage/
+.playwright/
+e2e-profile/
+tests/.tmp/
+
+# Local exports and personal data — never commit these
+*.zip
+instagram-export*/
+ig-export*/
+personal-data/
+fixtures/private/
+*.har
+
+# Logs and environment
+*.log
+npm-debug.log*
+.env
+.env.*
+!.env.example
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# TypeScript / caches
+*.tsbuildinfo
+.eslintcache
+.cache/
