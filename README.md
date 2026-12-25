@@ -2,6 +2,8 @@
 
 A privacy-first Chrome / Brave extension (Manifest V3) that labels accounts which follow you inside Instagram **Followers** and **Following** lists, using a data export ZIP that you import manually and that stays on your device.
 
+> **Download:** grab the ready-to-use ZIP from the [latest release](https://github.com/axiomdeploy/insta-follow-tag/releases/latest) — no Node.js needed. Extract it and load it unpacked (see [Install](#install-unpacked)).
+
 > Independent project. Not affiliated with Instagram or Meta.
 
 ## Highlights
@@ -24,6 +26,21 @@ The extension UI displays these statements verbatim:
 See [docs/PRIVACY.md](docs/PRIVACY.md) for the full data inventory and [docs/SECURITY.md](docs/SECURITY.md) for the threat model.
 
 ## Install (unpacked)
+
+insta-follow-tag is installed as an unpacked extension (it is not on the Chrome Web Store). Most people can install the ready-made build without installing Node.js.
+
+### Option A — download the ready-to-use build (no Node.js needed)
+
+1. Open the [latest release](https://github.com/axiomdeploy/insta-follow-tag/releases/latest) and download the `insta-follow-tag-v*.zip` asset (for v1.0.0: `insta-follow-tag-v1.0.0.zip`).
+2. Extract the ZIP. It contains an `insta-follow-tag` folder with `manifest.json` directly inside.
+3. Open `chrome://extensions/` (Chrome, Brave: `brave://extensions/`, Edge: `edge://extensions/`).
+4. Enable **Developer mode**.
+5. Click **Load unpacked** and select the extracted `insta-follow-tag` folder.
+6. Pin **insta-follow-tag** to the toolbar.
+
+Keep the extracted folder in place — the browser loads the extension from that folder. Each release ZIP is built from the verified source at the matching tag (`npm run check` and `npm run build`).
+
+### Option B — build from source
 
 1. Build the loadable folder (or use the repository root, which is also loadable):
 
@@ -179,23 +196,17 @@ npm run check             # lint + unit tests + audit + secret scan + build + ve
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for contribution rules and [docs/SECURITY.md](docs/SECURITY.md) for the security review process.
 
-## Uploading to GitHub
+## Repository notes
 
-Everything in this folder is project source or documentation; `node_modules/` and `dist/` are generated locally, are not committed, and have been removed from this copy so the folder is ready to upload. Recreate them when you need them:
+- `node_modules/` and `dist/` are generated locally and are not committed. Recreate them with:
 
-```sh
-npm ci --ignore-scripts
-npm run build
-```
+  ```sh
+  npm ci --ignore-scripts
+  npm run build
+  ```
 
-**About the “This file is hidden” message:** GitHub’s browser uploader (drag-and-drop or **Upload files**) rejects files and folders whose names start with a dot — `.github/`, `.gitignore` and `.npmrc`. They are ordinary, visible files on disk; the restriction comes from GitHub’s web uploader, and renaming them would break GitHub Actions, Dependabot and npm. Use one of these routes:
-
-- **Git or GitHub Desktop (recommended):** `git add .`, commit and push. Dotfiles are included normally.
-- **Browser only:** upload the regular files with **Add file → Upload files** (this tree has fewer than 60 files, below GitHub’s 100-file browser limit), then create the four dot-prefixed files with **Add file → Create new file**, typing the full path and pasting the contents: `.github/workflows/ci.yml`, `.github/dependabot.yml`, `.gitignore`, `.npmrc`.
-
-The browser uploader ignores `.gitignore`, so do not upload `node_modules/` or `dist/` if you recreate them before uploading.
-
-`PROFILE_README.md` is the source for the separate GitHub profile repository (the repository named after your username, e.g. `axiomdeploy/axiomdeploy`): add its contents there as `README.md`. It is not part of the extension, its build or its CI.
+- **Making a release:** run `npm run check` (lint, 170 unit/static tests, audit, secret scan, build and verify), then ZIP the contents of `dist/insta-follow-tag` so that `manifest.json` sits at the root of the extracted `insta-follow-tag` folder, and attach that ZIP to a GitHub release tagged `vX.Y.Z`.
+- `PROFILE_README.md` is the source for the separate GitHub profile repository (`axiomdeploy/axiomdeploy`); it is not part of the extension, its build or its CI.
 
 ## Known limitations
 
