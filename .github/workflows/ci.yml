@@ -97,7 +97,7 @@ jobs:
         run: npm run verify
 
       - name: Upload unpacked extension artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: insta-follow-tag-unpacked
           path: dist/insta-follow-tag
